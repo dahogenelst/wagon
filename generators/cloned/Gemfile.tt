@@ -7,14 +7,6 @@ source 'https://rubygems.org'
 gem 'locomotivecms_wagon', '~> <%= config[:version] -%>'
 
 group :development do
-  # Mac OS X
-  gem 'rb-fsevent', '~> 0.10.0', require: 'rb-fsevent' if RUBY_PLATFORM.include?('darwin')
-
-  # Unix
-  gem 'therubyracer', require: 'v8', platforms: :ruby unless RUBY_PLATFORM.include?('darwin')
-
-  gem 'rb-inotify', '~> 0.10.0', require: 'rb-inotify' if RUBY_PLATFORM.include?('linux')
-
-  # Windows
-  gem 'wdm', '~> 0.1.1', require: 'wdm' if RUBY_PLATFORM =~ /mswin|mingw/i
+  # Windows: listen (live reload) watches files through wdm
+  gem 'wdm', '>= 0.1.0', require: 'wdm' if RUBY_PLATFORM =~ /mswin|mingw/i
 end
