@@ -140,9 +140,6 @@ GEM
       concurrent-ruby (~> 1.0)
     io-console (0.9.5)
     json (3.2.0)
-    json_spec (1.1.5)
-      multi_json (~> 1.0)
-      rspec (>= 2.0, < 4.0)
     kramdown (2.6.1)
       rexml (>= 3.4.4)
     liquid (4.0.4)
@@ -284,7 +281,6 @@ PLATFORMS
   x86_64-linux-musl
 
 DEPENDENCIES
-  json_spec (~> 1.1)
   locomotivecms_coal!
   locomotivecms_common!
   locomotivecms_steam!
