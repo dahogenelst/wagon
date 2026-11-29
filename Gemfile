@@ -32,7 +32,6 @@ end
 
 group :test do
   gem 'rspec',              '~> 3.13'
-  gem 'json_spec',          '~> 1.1'
   gem 'vcr',                '~> 6.2'
 
   # gem 'codeclimate-test-reporter',  '~> 1.0',  require: false
