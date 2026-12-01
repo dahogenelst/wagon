@@ -1,6 +1,6 @@
 GIT
   remote: https://github.com/dahogenelst/coal.git
-  revision: ee2a3ee5ab5dfe39d7c2d170258de39e2588e711
+  revision: 704a084429c5e726accabe6af679d7780da6a68f
   branch: master
   specs:
     locomotivecms_coal (1.8.0.alpha1)
