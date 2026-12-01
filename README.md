@@ -1,6 +1,11 @@
 # Wagon
 
-[![Gem Version](https://badge.fury.io/rb/locomotivecms_wagon.svg)](http://badge.fury.io/rb/locomotivecms_wagon) [![Code Climate](https://codeclimate.com/github/locomotivecms/wagon/badges/gpa.svg)](https://codeclimate.com/github/locomotivecms/wagon) [![Build Status](https://travis-ci.com/locomotivecms/wagon.svg?branch=master)](https://travis-ci.com/locomotivecms/wagon) [![Coverage Status](https://coveralls.io/repos/locomotivecms/wagon/badge.svg?branch=master)](https://coveralls.io/r/locomotivecms/wagon?branch=master) [![Join the chat at https://gitter.im/locomotivecms/wagon](https://badges.gitter.im/locomotivecms/wagon.svg)](https://gitter.im/locomotivecms/wagon?utm_source=badge&utm_medium=badge&utm_campaign=pr-badge&utm_content=badge)
+[![CI](https://github.com/dahogenelst/wagon/actions/workflows/ci.yml/badge.svg)](https://github.com/dahogenelst/wagon/actions/workflows/ci.yml)
+
+> **Modernized fork** of [locomotivecms/wagon](https://github.com/locomotivecms/wagon), one of the LocomotiveCMS gems
+> kept up to date under [dahogenelst](https://github.com/dahogenelst): Ruby 3.3+ (tested on 3.3 and 4.0), Steam 2
+> (Liquid 5, haml 7), Puma 8. Works with the modernized [Engine](https://github.com/dahogenelst/engine) 5.
+> **Alpha** (4.0.0.alpha1): in development, not used in production yet. Not published on rubygems.org: use it from GitHub.
 
 Wagon is a command line tool that let's you develop for Locomotive right on your local machine.
 
@@ -8,9 +13,29 @@ With Wagon, you can generate the scaffolding for a new Locomotive site and start
 
 Wagon can also deploy sites to any Locomotive Engine using the wagon deploy command. Your changes will immediately be reflected on that site without restarting or making any changes to the Engine server app.
 
-To help you work faster, Wagon comes with support for tools like SASS, LESS, HAML, and CoffeeScript. It also works well with source version control systems like git and svn.
+Wagon renders `.liquid` and `.liquid.haml` templates, and leaves the assets to the tools of your choice (webpack, vite...). It also works well with source version control systems like git.
 
-**Note:** The previous version of Wagon (v1.5.8) is available in the *[v1.5.x](https://github.com/locomotivecms/wagon/tree/v1.5.x)* branch
+## Installation
+
+Wagon runs from a Gemfile (it is not published on rubygems.org):
+
+```ruby
+source 'https://rubygems.org'
+
+gem 'locomotivecms_wagon',  github: 'dahogenelst/wagon',  branch: 'master'
+gem 'locomotivecms_steam',  github: 'dahogenelst/steam',  branch: 'master'
+gem 'locomotivecms_coal',   github: 'dahogenelst/coal',   branch: 'master'
+gem 'locomotivecms_common', github: 'dahogenelst/common', branch: 'master'
+```
+
+    $ bundle install
+    $ bundle exec wagon init my_site
+    $ cd my_site && bundle install && bundle exec wagon serve
+
+A new site gets the same Gemfile. `wagon auth`, `wagon deploy`, `wagon sync` and `wagon backup` work with an Engine 5.
+
+**Tip (macOS):** a `.local` host name (`locomotive.local`) costs 5 seconds per request (Bonjour is asked first).
+Deploy to `http://127.0.0.1:3000`, or use a host name that does not end in `.local`.
 
 ## Documentation
 
@@ -18,24 +43,22 @@ Please, visit the documentation website of Locomotive.
 
   [https://doc.locomotivecms.com](https://doc.locomotivecms.com)
 
-**Note:** The documentation for the previous version (v1.5.x) is available [here](http://doc-v2.locomotivecms.com/).
-
 ## Developers / Contributors
 
 ### Get the development version of the Steam gem
 
-    $ git clone git://github.com/locomotivecms/steam.git
+    $ git clone https://github.com/dahogenelst/steam.git
 
   Note: If you want to contribute, you may consider to fork it instead
 
 ### Get the source of Wagon
 
-    $ git clone git://github.com/locomotivecms/wagon.git
+    $ git clone https://github.com/dahogenelst/wagon.git
     $ cd wagon
 
   Note: Again, if you want to contribute, you may consider to fork it instead
 
-  Modify the Gemfile to change the link to the *steam* gem which should point to your local installation of Steam.
+  To use your local Steam: `bundle config set --local local.locomotivecms_steam ../steam`.
 
     $ bundle install
 
