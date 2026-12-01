@@ -54,7 +54,7 @@ PATH
     locomotivecms_wagon (3.2.0.alpha2)
       benchmark
       faker (~> 3.2)
-      haml (~> 6.2)
+      haml (~> 7.5)
       listen (~> 3.8)
       locomotivecms_coal (~> 1.8.0.alpha1)
       locomotivecms_common (~> 0.6.0.alpha1)
@@ -128,7 +128,8 @@ GEM
     ffi (1.17.4-x86_64-darwin)
     ffi (1.17.4-x86_64-linux-gnu)
     ffi (1.17.4-x86_64-linux-musl)
-    haml (6.4.0)
+    haml (7.5.2)
+      prism (>= 1.1.0)
       temple (>= 0.8.2)
       thor
       tilt
@@ -265,7 +266,7 @@ GEM
     strscan (3.1.8)
     temple (0.10.7)
     thor (1.5.0)
-    tilt (2.9.0)
+    tilt (2.10.0)
     timeout (0.6.1)
     tzinfo (2.0.6)
       concurrent-ruby (~> 1.0)
