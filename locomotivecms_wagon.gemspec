@@ -35,7 +35,7 @@ Gem::Specification.new do |gem|
   gem.add_dependency 'locomotivecms_coal',    '~> 1.8.0.alpha1'
   gem.add_dependency 'locomotivecms_steam',   '~> 1.8.0.alpha2'
 
-  gem.add_dependency 'haml',                  '~> 6.2'
+  gem.add_dependency 'haml',                  '~> 7.5'
   gem.add_dependency 'listen',                '~> 3.8'
   gem.add_dependency 'neatjson',              '~> 0.10'
 
