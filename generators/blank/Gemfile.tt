@@ -1,10 +1,12 @@
-# By default, Wagon 3 doesn't need `bundle exec` to be executed.
-# However, if down the road, you want to run a specific version of Wagon or try a new version
-# without overriding the global Wagon binary, please use this Gemfile.
+# Run Wagon through this Gemfile: `bundle install`, then `bundle exec wagon serve`.
+# Wagon and its gems come from GitHub (dahogenelst/*): this modernized fork is not published on rubygems.org.
 
 source 'https://rubygems.org'
 
-gem 'locomotivecms_wagon', '~> <%= config[:version] -%>'
+gem 'locomotivecms_wagon',  github: 'dahogenelst/wagon',  branch: 'master'
+gem 'locomotivecms_steam',  github: 'dahogenelst/steam',  branch: 'master'
+gem 'locomotivecms_coal',   github: 'dahogenelst/coal',   branch: 'master'
+gem 'locomotivecms_common', github: 'dahogenelst/common', branch: 'master'
 
 group :development do
   # Windows: listen (live reload) watches files through wdm
