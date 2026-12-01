@@ -11,7 +11,7 @@ describe Locomotive::Wagon::CLI do
   describe '#version' do
 
     let(:command) { Locomotive::Wagon::CLI::Main.start(['version']) }
-    it { is_expected.to match /^3\.2/ }
+    it { is_expected.to include Locomotive::Wagon::VERSION }
 
   end
 
