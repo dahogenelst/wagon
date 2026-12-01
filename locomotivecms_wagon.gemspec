@@ -10,7 +10,7 @@ Gem::Specification.new do |gem|
   gem.email         = ['did@locomotivecms.com', 'papipo@gmail.com']
   gem.description   = %q{Wagon is a site generator for the LocomotiveCMS engine}
   gem.summary       = %q{Wagon is a site generator for the LocomotiveCMS engine powered by all the efficient and modern HTML development tools (SASS, Webpack, ...etc).}
-  gem.homepage      = 'https://www.locomotivecms.com'
+  gem.homepage      = 'https://github.com/dahogenelst/wagon'
   gem.license       = 'MIT'
 
   gem.files         = Dir['bin/*'] +
@@ -31,9 +31,9 @@ Gem::Specification.new do |gem|
   
   gem.add_dependency 'netrc',                 '~> 0.11'
 
-  gem.add_dependency 'locomotivecms_common',  '~> 0.6.0.alpha1'
-  gem.add_dependency 'locomotivecms_coal',    '~> 1.8.0.alpha1'
-  gem.add_dependency 'locomotivecms_steam',   '~> 1.8.0.alpha2'
+  gem.add_dependency 'locomotivecms_common',  '~> 1.0.0.alpha1'
+  gem.add_dependency 'locomotivecms_coal',    '~> 2.0.0.alpha1'
+  gem.add_dependency 'locomotivecms_steam',   '~> 2.0.0.alpha1'
 
   gem.add_dependency 'haml',                  '~> 7.5'
   gem.add_dependency 'listen',                '~> 3.8'

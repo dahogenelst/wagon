@@ -1,9 +1,9 @@
 GIT
   remote: https://github.com/dahogenelst/coal.git
-  revision: c0d001d4d64d1beb9f5fb01e59720e123209405c
+  revision: 6aec8085b9b592487688210d8bd67eb35da3f869
   branch: master
   specs:
-    locomotivecms_coal (1.8.0.alpha1)
+    locomotivecms_coal (2.0.0.alpha1)
       activesupport (>= 7.1)
       faraday (~> 2.0)
       faraday-multipart (~> 1.0)
@@ -11,10 +11,10 @@ GIT
 
 GIT
   remote: https://github.com/dahogenelst/common.git
-  revision: d57ddac714050102bbf1a89f58e6041893fae41a
+  revision: f14372860ec792fbc08688120e8c224bd0d8e68f
   branch: master
   specs:
-    locomotivecms_common (0.6.0.alpha1)
+    locomotivecms_common (1.0.0.alpha1)
       activesupport (>= 5)
       attr_extras (~> 7.1)
       colorize
@@ -23,10 +23,10 @@ GIT
 
 GIT
   remote: https://github.com/dahogenelst/steam.git
-  revision: d6fb43841d88237945a7805fab32aa4a58e6ca11
+  revision: b7959dfdc430a530e075766c530f1739a72de0cd
   branch: master
   specs:
-    locomotivecms_steam (1.8.0.alpha2)
+    locomotivecms_steam (2.0.0.alpha1)
       RedCloth (~> 4.3)
       bcrypt (~> 3.1)
       chronic (~> 0.10)
@@ -36,7 +36,7 @@ GIT
       httparty (~> 0.24)
       kramdown (~> 2.3)
       liquid (~> 5.14)
-      locomotivecms_common (~> 0.6.0.alpha1)
+      locomotivecms_common (~> 1.0.0.alpha1)
       mime-types (~> 3.5)
       moneta (~> 1.6)
       morphine (~> 0.1)
@@ -51,14 +51,14 @@ GIT
 PATH
   remote: .
   specs:
-    locomotivecms_wagon (3.2.0.alpha2)
+    locomotivecms_wagon (4.0.0.alpha1)
       benchmark
       faker (~> 3.2)
       haml (~> 7.5)
       listen (~> 3.8)
-      locomotivecms_coal (~> 1.8.0.alpha1)
-      locomotivecms_common (~> 0.6.0.alpha1)
-      locomotivecms_steam (~> 1.8.0.alpha2)
+      locomotivecms_coal (~> 2.0.0.alpha1)
+      locomotivecms_common (~> 1.0.0.alpha1)
+      locomotivecms_steam (~> 2.0.0.alpha1)
       neatjson (~> 0.10)
       netrc (~> 0.11)
       puma (~> 8.1)

@@ -1,5 +1,5 @@
 module Locomotive
   module Wagon
-    VERSION = '3.2.0.alpha2'
+    VERSION = '4.0.0.alpha1'
   end
 end
