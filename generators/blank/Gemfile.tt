@@ -1,12 +1,13 @@
 # Run Wagon through this Gemfile: `bundle install`, then `bundle exec wagon serve`.
 # Wagon and its gems come from GitHub (dahogenelst/*): this modernized fork is not published on rubygems.org.
+# Each gem is pinned to the release this site was generated with; move them together to a later release.
 
 source 'https://rubygems.org'
 
-gem 'locomotivecms_wagon',  github: 'dahogenelst/wagon',  branch: 'master'
-gem 'locomotivecms_steam',  github: 'dahogenelst/steam',  branch: 'master'
-gem 'locomotivecms_coal',   github: 'dahogenelst/coal',   branch: 'master'
-gem 'locomotivecms_common', github: 'dahogenelst/common', branch: 'master'
+gem 'locomotivecms_wagon',  github: 'dahogenelst/wagon',  tag: 'v<%= config[:version] -%>'
+gem 'locomotivecms_steam',  github: 'dahogenelst/steam',  tag: 'v<%= config[:steam_version] -%>'
+gem 'locomotivecms_coal',   github: 'dahogenelst/coal',   tag: 'v<%= config[:coal_version] -%>'
+gem 'locomotivecms_common', github: 'dahogenelst/common', tag: 'v<%= config[:common_version] -%>'
 
 group :development do
   # Windows: listen (live reload) watches files through wdm

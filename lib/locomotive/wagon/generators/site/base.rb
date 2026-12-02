@@ -3,6 +3,9 @@ require 'active_support'
 require 'active_support/core_ext'
 require 'active_support/core_ext/string/inflections'
 require 'locomotive/wagon/version'
+require 'locomotive/steam/version'
+require 'locomotive/coal/version'
+require 'locomotive/common/version'
 
 module Locomotive
   module Wagon
@@ -33,7 +36,11 @@ module Locomotive
             directory(_name, self.destination, {
               recursive:  true,
               name:       self.name,
-              version:    Locomotive::Wagon::VERSION
+              version:    Locomotive::Wagon::VERSION,
+              # the Gemfile of the site pins the release of each gem by its tag
+              steam_version:  Locomotive::Steam::VERSION,
+              coal_version:   Locomotive::Coal::VERSION,
+              common_version: Locomotive::Common::VERSION
             }.merge(options))
           end
 
