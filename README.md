@@ -17,22 +17,24 @@ Wagon renders `.liquid` and `.liquid.haml` templates, and leaves the assets to t
 
 ## Installation
 
-Wagon runs from a Gemfile (it is not published on rubygems.org):
+Wagon runs from a Gemfile (it is not published on rubygems.org), pinned to the tags of one release:
 
 ```ruby
 source 'https://rubygems.org'
 
-gem 'locomotivecms_wagon',  github: 'dahogenelst/wagon',  branch: 'master'
-gem 'locomotivecms_steam',  github: 'dahogenelst/steam',  branch: 'master'
-gem 'locomotivecms_coal',   github: 'dahogenelst/coal',   branch: 'master'
-gem 'locomotivecms_common', github: 'dahogenelst/common', branch: 'master'
+gem 'locomotivecms_wagon',  github: 'dahogenelst/wagon',  tag: 'v4.0.0.alpha1'
+gem 'locomotivecms_steam',  github: 'dahogenelst/steam',  tag: 'v2.0.0.alpha1'
+gem 'locomotivecms_coal',   github: 'dahogenelst/coal',   tag: 'v2.0.0.alpha1'
+gem 'locomotivecms_common', github: 'dahogenelst/common', tag: 'v1.0.0.alpha1'
 ```
+
+Use `branch: 'master'` on all four to follow the development versions instead.
 
     $ bundle install
     $ bundle exec wagon init my_site
     $ cd my_site && bundle install && bundle exec wagon serve
 
-A new site gets the same Gemfile. `wagon auth`, `wagon deploy`, `wagon sync` and `wagon backup` work with an Engine 5.
+A new site gets the same Gemfile, pinned to the release of the Wagon that generated it. `wagon auth`, `wagon deploy`, `wagon sync` and `wagon backup` work with an Engine 5.
 
 **Tip (macOS):** a `.local` host name (`locomotive.local`) costs 5 seconds per request (Bonjour is asked first).
 Deploy to `http://127.0.0.1:3000`, or use a host name that does not end in `.local`.
