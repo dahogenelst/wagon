@@ -63,6 +63,17 @@ describe Locomotive::Wagon::ContentEntryDecorator do
         expect(asset_pusher.assets).to eq(['/samples/bar.png', '/samples/42.png'])
       end
 
+      context 'a file name with dots inside (an uploaded file named after a sentence)' do
+
+        let(:attributes) { { body: '<img src="/samples/assets/in_het_bloed._LDL-cholesterol.-ok.jpg" />' } }
+
+        it 'replaces the whole path' do
+          expect(subject[:body]).to eq '<img src="done" />'
+          expect(asset_pusher.assets).to eq(['/samples/assets/in_het_bloed._LDL-cholesterol.-ok.jpg'])
+        end
+
+      end
+
     end
 
     describe 'date field' do
