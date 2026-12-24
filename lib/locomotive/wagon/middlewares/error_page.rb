@@ -45,7 +45,7 @@ module Locomotive::Wagon
 
       def render_error_page
         _template = ERB.new(template, trim_mode: '-')
-        render_response(_template.result(binding))
+        render_response(_template.result(binding), 500)
       rescue Exception => e
         puts e.inspect
         'Unknown error'
