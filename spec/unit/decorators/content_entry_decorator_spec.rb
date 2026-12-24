@@ -65,11 +65,11 @@ describe Locomotive::Wagon::ContentEntryDecorator do
 
       context 'a file name with dots inside (an uploaded file named after a sentence)' do
 
-        let(:attributes) { { body: '<img src="/samples/assets/in_het_bloed._LDL-cholesterol.-ok.jpg" />' } }
+        let(:attributes) { { body: '<img src="/samples/assets/in_het_bloed._LDL-cholesterol.-ok.jpg" /> <img src="/samples/assets/had....jpg" /> See /samples/a.pdf.' } }
 
-        it 'replaces the whole path' do
-          expect(subject[:body]).to eq '<img src="done" />'
-          expect(asset_pusher.assets).to eq(['/samples/assets/in_het_bloed._LDL-cholesterol.-ok.jpg'])
+        it 'replaces the whole path, without the period that ends a sentence' do
+          expect(subject[:body]).to eq '<img src="done" /> <img src="done" /> See done.'
+          expect(asset_pusher.assets).to eq(['/samples/assets/in_het_bloed._LDL-cholesterol.-ok.jpg', '/samples/assets/had....jpg', '/samples/a.pdf'])
         end
 
       end
