@@ -6,12 +6,20 @@ module Locomotive::Wagon
 
     include Locomotive::Wagon::BaseConcern
 
+    def _sync
+      @written = []
+      _pull
+      remove_stale_pages
+    end
+
     def write_page(page, locale = nil)
       instrument :writing, label: "#{page.fullpath} (#{locale})"
 
       filepath = data_path(page, locale)
 
       return if page.fullpath =~ /^layouts(\/.*)?$/
+
+      @written << File.join(path, filepath)
 
       attributes = {
         id:                         page._id,
@@ -45,6 +53,11 @@ module Locomotive::Wagon
     end
 
     private
+
+    # a page renamed or deleted in the back-office leaves its old file behind (Steam then sees its id twice)
+    def remove_stale_pages
+      (Dir.glob(File.join(path, 'data', env.to_s, 'pages', '**', '*.json')) - @written).each { |file| File.delete(file) }
+    end
 
     def sections_content(page)
       return {} if page.sections_content.blank?

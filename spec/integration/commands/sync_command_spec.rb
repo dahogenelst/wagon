@@ -43,6 +43,15 @@ describe Locomotive::Wagon::SyncCommand do
       end
     end
 
+    it 'removes the file of a page renamed or deleted in the back-office' do
+      stale = File.join(data_path, 'pages', 'en', 'old-name.json')
+      FileUtils.mkdir_p(File.dirname(stale))
+      File.write(stale, '{"id": "42", "fullpath": "old-name"}')
+      subject
+      expect(File.exist?(stale)).to eq false
+      expect(File.exist?(File.join(data_path, 'pages', 'en', 'index.json'))).to eq true
+    end
+
   end
 
   def create_site
