@@ -44,7 +44,7 @@ module Locomotive::Wagon
       end
 
       def render_error_page
-        _template = ERB.new(template, nil, '-')
+        _template = ERB.new(template, trim_mode: '-')
         render_response(_template.result(binding))
       rescue Exception => e
         puts e.inspect
