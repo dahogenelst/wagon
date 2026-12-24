@@ -8,7 +8,7 @@ module Locomotive
 
       attr_accessor :__base_path__, :__content_assets_pusher__
 
-      DEFAULT_ATTRIBUTES = %i(_slug seo_title meta_keywords meta_description).freeze
+      DEFAULT_ATTRIBUTES = %i(_slug _visible seo_title meta_keywords meta_description).freeze
 
       def initialize(object, locale = nil, base_path, content_assets_pusher)
         self.__base_path__ = base_path

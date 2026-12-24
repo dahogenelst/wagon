@@ -20,7 +20,10 @@ describe Locomotive::Wagon::ContentEntryDecorator do
     allow(decorator).to receive(:seo_title).and_return('my content entry')
     allow(decorator).to receive(:meta_keywords).and_return('test')
     allow(decorator).to receive(:meta_description).and_return('Lorem ipsum')
+    allow(decorator).to receive(:_visible).and_return(visible)
   end
+
+  let(:visible) { true }
 
   describe '#to_hash' do
 
@@ -43,7 +46,22 @@ describe Locomotive::Wagon::ContentEntryDecorator do
 
       subject { decorator.to_hash }
 
-      it { is_expected.to eq({ _slug: 'sample', title: 'Hello world', seo_title: 'my content entry', meta_keywords: 'test', meta_description: 'Lorem ipsum' }) }
+      it { is_expected.to eq({ _slug: 'sample', _visible: true, title: 'Hello world', seo_title: 'my content entry', meta_keywords: 'test', meta_description: 'Lorem ipsum' }) }
+
+    end
+
+    describe 'a hidden entry' do
+
+      let(:field)       { instance_double('Field', name: 'title', type: 'string') }
+      let(:fields)      { instance_double('Fields', by_name: field, no_associations: [field]) }
+      let(:attributes)  { { title: 'Draft' } }
+      let(:visible)     { false }
+
+      subject { decorator.to_hash }
+
+      it 'stays hidden in the back-office' do
+        expect(subject[:_visible]).to eq false
+      end
 
     end
 
@@ -59,7 +77,7 @@ describe Locomotive::Wagon::ContentEntryDecorator do
       subject { decorator.to_hash }
 
       it 'only replaces assets wrapped by a double quotes' do
-        is_expected.to eq({ _slug: 'sample', seo_title: 'my content entry', meta_keywords: 'test', meta_description: 'Lorem ipsum', body: 'Hello world ! http://domain.tld/samples/foo.png ! <img src="done" /> <div style="background: url(done);"/>' })
+        is_expected.to eq({ _slug: 'sample', _visible: true, seo_title: 'my content entry', meta_keywords: 'test', meta_description: 'Lorem ipsum', body: 'Hello world ! http://domain.tld/samples/foo.png ! <img src="done" /> <div style="background: url(done);"/>' })
         expect(asset_pusher.assets).to eq(['/samples/bar.png', '/samples/42.png'])
       end
 
@@ -84,7 +102,7 @@ describe Locomotive::Wagon::ContentEntryDecorator do
 
       subject { decorator.to_hash }
 
-      it { is_expected.to eq({ _slug: 'sample', seo_title: 'my content entry', meta_keywords: 'test', meta_description: 'Lorem ipsum', posted_at: '2015-09-26' }) }
+      it { is_expected.to eq({ _slug: 'sample', _visible: true, seo_title: 'my content entry', meta_keywords: 'test', meta_description: 'Lorem ipsum', posted_at: '2015-09-26' }) }
 
       context 'nil field' do
         let(:attributes)  { { posted_at: nil } }
@@ -101,7 +119,7 @@ describe Locomotive::Wagon::ContentEntryDecorator do
 
       subject { decorator.to_hash }
 
-      it { is_expected.to eq({ _slug: 'sample', seo_title: 'my content entry', meta_keywords: 'test', meta_description: 'Lorem ipsum', posted_at: '2015-11-11T17:00:00Z' }) }
+      it { is_expected.to eq({ _slug: 'sample', _visible: true, seo_title: 'my content entry', meta_keywords: 'test', meta_description: 'Lorem ipsum', posted_at: '2015-11-11T17:00:00Z' }) }
 
       context 'nil field' do
         let(:attributes)  { { posted_at: nil } }
